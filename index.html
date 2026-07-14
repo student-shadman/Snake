@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="snake.css" />
+</head>
+<body>
+
+<!-- Menu -->
+<div id="menu-screen" class="screen active">
+  <h1>🐍 Snake Game</h1>
+  <button onclick="startFromMenu()">▶️ Start Game</button>
+  <button onclick="showSection('how-to')">📖 How to Play</button>
+  <button onclick="showSection('skins')">🎨 Choose Skin</button>
+  <button id="mute-toggle" onclick="toggleMute()">🔊</button>
+</div>
+
+<!-- How to Play -->
+<div id="how-to" class="screen">
+  <h2>📖 How to Play</h2>
+  <ul>
+    <li>Arrow keys / Swipe / D-pad = Move</li>
+    <li>🍎 Eat food to grow</li>
+    <li>💥 Avoid walls, traps, yourself</li>
+    <li>⚡ Collect power-ups for boosts</li>
+  </ul>
+  <button onclick="showSection('menu')">🔙 Back</button>
+</div>
+
+<!-- Skin Selector -->
+<div id="skins" class="screen">
+  <h2>🎨 Choose Your Snake Skin</h2>
+  <select id="skin-select" onchange="changeSkin(this.value)">
+    <option value="classic">🟩 Classic</option>
+    <option value="emoji">🐍 Emoji</option>
+    <option value="neon">💡 Neon</option>
+    <option value="rainbow">🌈 Rainbow</option>
+  </select>
+  <button onclick="showSection('menu')">🔙 Back</button>
+</div>
+
+<!-- Game Screen -->
+<div id="game-screen" class="screen">
+  <div id="grid" class="grid"></div>
+  <div class="info">
+    <span>Score: <span id="score">0</span></span>
+  </div>
+
+  <!-- Mobile D-Pad -->
+  <div id="mobile-controls" class="mobile-controls">
+    <button onclick="setDirection(-10)">⬆️</button>
+    <div>
+      <button onclick="setDirection(-1)">⬅️</button>
+      <button onclick="setDirection(1)">➡️</button>
+    </div>
+    <button onclick="setDirection(10)">⬇️</button>
+  </div>
+</div>
+
+<!-- Load Script -->
+<script src="snake.js"></script>
+</body>
+</html>
